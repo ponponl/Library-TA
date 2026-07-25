@@ -22,6 +22,13 @@ function App() {
 
   const bookCount = useMemo(() => books.length, [books]);
 
+  function formatBookQuantity(book) {
+    const totalCopies = book.totalCopies ?? book.availableCopies ?? 0;
+    const availableCopies = book.availableCopies ?? 0;
+
+    return `${availableCopies}/${totalCopies}`;
+  }
+
   async function loadData() {
     setLoading(true);
     setError('');
@@ -128,6 +135,7 @@ function App() {
                   <th>ID</th>
                   <th>Tên sách</th>
                   <th>Tác giả</th>
+                  <th>Số lượng</th>
                   <th>Trạng thái</th>
                   <th>Thao tác</th>
                 </tr>
@@ -135,11 +143,11 @@ function App() {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="5" className="empty-cell">Đang tải dữ liệu...</td>
+                    <td colSpan="6" className="empty-cell">Đang tải dữ liệu...</td>
                   </tr>
                 ) : books.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="empty-cell">Không có sách nào</td>
+                    <td colSpan="6" className="empty-cell">Không có sách nào</td>
                   </tr>
                 ) : (
                   books.map((book) => (
@@ -147,6 +155,7 @@ function App() {
                       <td>{book.id}</td>
                       <td>{book.title}</td>
                       <td>{book.author}</td>
+                      <td>{formatBookQuantity(book)}</td>
                       <td>
                         <span className={`badge ${book.availableCopies > 0 ? 'badge-available' : 'badge-borrowed'}`}>
                           {book.status}
